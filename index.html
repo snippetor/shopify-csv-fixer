@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find common Shopify product CSV import errors by line, review safe formatting fixes, and download a clean CSV. Your file stays in your browser.">
+<title>Shopify CSV Fixer | Catalog Check</title>
+<link rel="stylesheet" href="style.css">
+<script src="csv.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a href="./" class="brand"><span class="mark" aria-hidden="true">✓</span> Catalog Check</a><a href="#checks">What we check</a></div></header>
+<main class="wrap">
+ <div class="intro"><p class="eyebrow">PRODUCT IMPORT TOOLS</p><h1>Shopify CSV Fixer</h1><p class="lede">Find the row holding up your import. Fix the formatting without changing your product data.</p></div>
+ <section class="workspace" aria-label="CSV checker">
+  <div class="workhead"><div><h2>Check a product CSV</h2><p>Choose how you plan to import the file.</p></div><span class="badge">On-device processing</span></div>
+  <fieldset><legend class="sr">Import mode</legend><label><input type="radio" name="mode" value="new" checked> New products</label><label><input type="radio" name="mode" value="update"> Update existing products</label></fieldset>
+  <div id="drop" class="drop">
+   <div class="fileicon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" width="27" height="27"><path d="M7 3h9l5 5v17H7z M16 3v6h5 M10 14h8 M10 18h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <p><strong>Drop your CSV here</strong></p>
+   <p class="dropnote">UTF-8 product CSV, up to 10 MB</p>
+   <button id="choose" type="button" class="primary">Choose CSV file</button><input type="file" accept=".csv,text/csv" id="file" hidden>
+  </div>
+  <div class="examples"><span>No file handy?</span><button id="demo" type="button" class="link">Try a fixable sample</button><button id="broken" type="button" class="link">See a variant error</button></div>
+  <p id="status" role="status" class="notice" hidden></p>
+  <section id="results" aria-label="Check results" hidden>
+   <div class="reporthead"><div><h2>Check results</h2><p id="filename"></p></div><button type="button" id="download" class="primary" hidden>Download fixed CSV</button></div>
+   <div id="summary" class="summary"></div><p id="decision" class="decision"></p>
+   <div id="fixlist"></div><div id="issues"></div>
+  </section>
+ </section>
+ <section id="checks" class="details"><h2>What we check</h2>
+  <div class="cards"><article><h3>Columns &amp; CSV format</h3><p>Missing or duplicate headers, mismatched row widths, broken quotes and unexpected separators.</p></article><article><h3>Variant options</h3><p>Missing option names or values, duplicate combinations, and missing Option1 columns on updates with variant data.</p></article><article><h3>Product handles</h3><p>Flags suspicious reuse. Products with multiple variants or images normally repeat their handle.</p></article></div>
+  <details><summary>What does the download change?</summary><p>Only supported header formatting, a UTF-8 byte-order mark, detected separators, and record line endings. Product cells are preserved. It never edits a handle or option value, and it does not remove product rows.</p></details>
+  <details><summary>Does this guarantee my Shopify import will work?</summary><p>No. This is a focused check for product CSVs, not validation against your live Shopify store. It does not check inventory locations, image accessibility, category taxonomy, or all metafield rules. Back up your existing catalog before using Shopify’s overwrite option. <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Read Shopify’s product CSV guide</a>.</p></details>
+  <details><summary>Where does my CSV go?</summary><p>Nowhere. This tool reads and processes the file in this tab. No login, uploads, analytics, or Shopify connection are used by the tool.</p></details>
+ </section>
+</main>
+<footer class="wrap footer"><strong>Catalog Check</strong><span>Independent tool. Not affiliated with Shopify.</span></footer>
+</body></html>
